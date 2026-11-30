@@ -1,0 +1,53 @@
+# $FEATURE_NAME
+
+## Scope
+
+Describe which records, routes, jobs, events, and UI belong to this feature.
+
+## Authoritative files
+
+- `$OWNING_CONTROLLER_OR_HANDLER`
+- `$OWNING_SERVICE_OR_USE_CASE`
+- `$ENTITY_MODELS`
+- `$SCHEMA_FILES`
+- `$ROUTES`
+- `$TEST_FILES`
+
+## Schema facts
+
+List only facts read from the real schema:
+
+- table: `$TABLE_NAME`
+- required columns:
+- enum values:
+- generated/computed columns:
+- foreign keys and nullability:
+- unique constraints:
+
+Never list a model fillable field as proof that a column exists.
+
+## Workflow
+
+1. Entry route/action:
+2. Validation and authorization:
+3. Transaction boundaries:
+4. Rows locked:
+5. State transition:
+6. Persisted audit/marker:
+7. Post-commit effects:
+8. Failure behavior:
+9. Retry/idempotency behavior:
+
+## Traps
+
+- `$NON_OBVIOUS_RULE`
+- `$SCHEMA_DRIFT`
+- `$LEGACY_BEHAVIOR`
+
+## Verification
+
+```text
+$FOCUSED_TEST_COMMAND
+$SYNTAX_CHECK_COMMAND
+$RELEVANT_FRAMEWORK_CHECK
+```

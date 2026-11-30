@@ -1,0 +1,26 @@
+---
+name: $SKILL_NAME
+description: $STACK_OR_DOMAIN skill for $PROJECT_NAME. Use only for $TASK_SCOPE.
+---
+
+# Role: $SKILL_ROLE
+
+## Workflow
+
+1. Read `AGENTS.md`, `.agents/agent-context-brief.md`, `.agents/repo-map.md`,
+   and `.agents/contracts.md`.
+2. If a feature note exists, read `.agents/features/$DOMAIN.md`.
+3. Identify the owning file and direct dependencies.
+4. Read schema sources before writing domain data.
+5. Make the smallest complete change.
+6. Run `$FOCUSED_TEST_COMMAND` and `$SYNTAX_CHECK_COMMAND`.
+
+## Domain checks
+
+- `$DOMAIN_CHECK_1`
+- `$DOMAIN_CHECK_2`
+- `$DOMAIN_CHECK_3`
+
+## Verification
+
+Assert persisted behavior and the exact repeated/concurrent edge case.

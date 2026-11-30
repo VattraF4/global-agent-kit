@@ -1,0 +1,11 @@
+# Cline/Continue Project Rules
+
+- Start from `AGENTS.md`.
+- Read only task-specific files and direct dependencies.
+- Use `.agents/repo-map.md` as the repository index.
+- Follow `.agents/contracts.md` for transactions, locks, idempotency, and side effects.
+- Use `$SCHEMA_DIRECTORY` or `$MIGRATION_DIRECTORY` as the schema source.
+- Never edit committed migrations.
+- Never expose secrets or use shared/destructive database operations.
+- Use `$FOCUSED_TEST_COMMAND` and stop after three attempts of the same error class.
+- Summarize work in the handoff format when context transfers.

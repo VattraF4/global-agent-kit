@@ -1,0 +1,40 @@
+# Laravel Profile
+
+Applies when `$FRAMEWORK` is Laravel.
+
+## Conventions
+
+- Preserve existing FormRequest, Eloquent, policy/gate, event/listener, job,
+  service, and provider patterns.
+- Use framework-native validation and authorization.
+- Keep controllers/handlers focused: validate, call an application service/use case,
+  and return the framework response.
+- Read migrations before writing model relationships or columns.
+- Verify event/listener discovery with `$EVENT_LIST_COMMAND`.
+- Use database transactions and row locks for protected writes.
+
+## Migrations
+
+- Never edit an existing migration.
+- Add a new migration in `$MIGRATION_DIRECTORY`.
+- Make migrations pass every supported database.
+- Guard vendor/database-specific DDL behind the real connection driver.
+- Never migrate or seed shared databases without explicit approval.
+
+## Testing
+
+- Use the framework test runner.
+- Reset data with the project's standard mechanism.
+- Assert persisted database state.
+- Bypass authorization only inside test setup if the framework supports it,
+  and document it clearly.
+
+## Verification
+
+```text
+$PHP_SYNTAX_COMMAND
+$LARAVEL_FOCUSED_TEST_COMMAND
+$LARAVEL_ROUTE_CHECK_COMMAND
+$LARAVEL_EVENT_CHECK_COMMAND
+$MIGRATION_STATUS_COMMAND
+```

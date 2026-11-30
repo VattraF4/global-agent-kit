@@ -1,0 +1,46 @@
+# CI/CD Deployment Contract
+
+This file is intentionally unresolved until project infrastructure is confirmed.
+Do not infer hosts, branches, secrets, or deployment commands.
+
+## Confirmed values
+
+- CI provider: `$CI_PROVIDER`
+- Environments: `$ENVIRONMENTS`
+- Deployment method: `$DEPLOYMENT_METHOD`
+- Artifact strategy: `$ARTIFACT_STRATEGY`
+- Migration command: `$MIGRATION_COMMAND`
+- Smoke check: `$SMOKE_CHECK`
+- Rollback method: `$ROLLBACK_METHOD`
+- Required approvals: `$REQUIRED_APPROVALS`
+
+## Required gates
+
+Every release pipeline should:
+
+1. Lint/type-check the changed stack.
+2. Run the project's focused or full test gate.
+3. Build assets/artifacts.
+4. Run migration preflight.
+5. Require approved environment secrets.
+6. Deploy an exact reviewed commit/tag.
+7. Run a post-deploy smoke check.
+8. Verify migrations and application health.
+9. Preserve rollback or revert instructions.
+
+## Migration gate
+
+Before production migration:
+
+- print and review pending SQL
+- confirm additive or reviewed data changes
+- verify backup/snapshot
+- require approval for data rewrites or destructive changes
+- never hide migration commands in shell heredocs or force flags
+
+## Secrets
+
+- Store secrets only in the CI/provider secret store or approved runtime configuration.
+- Never print secret values in logs.
+- Never put secrets in code, docs, artifacts, or generated files.
+- Ensure least-privilege SSH/deploy credentials and key rotation.

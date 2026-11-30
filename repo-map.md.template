@@ -1,0 +1,56 @@
+# Repository Map - $PROJECT_NAME
+
+This file is the navigation index for agents. Replace every placeholder with an
+exact path that exists in the project. Do not list guessed paths.
+
+## Application entry points
+
+- `$APPLICATION_ENTRY`
+- `$CLI_ENTRY`
+- `$BOOTSTRAP_ENTRY`
+
+## Source and domain
+
+- `$SOURCE_DIRECTORY`: primary application source
+- `$DOMAIN_DIRECTORY`: domain models and business rules
+- `$SERVICE_DIRECTORY`: application services/use cases
+- `$CONTROLLER_DIRECTORY`: HTTP/RPC/CLI handlers
+- `$REQUEST_DIRECTORY`: input validation and DTOs
+
+## Persistence
+
+- Schema/migrations: `$MIGRATION_DIRECTORY`
+- Seed/test fixtures: `$FIXTURE_DIRECTORY`
+- Database config: `$DATABASE_CONFIG`
+- ORM models/entities: `$ENTITY_DIRECTORY`
+
+## Interfaces
+
+- Routes/API: `$ROUTE_DIRECTORY`
+- Views/templates: `$VIEW_DIRECTORY`
+- Frontend assets/components: `$FRONTEND_DIRECTORY`
+- Jobs/workers/events: `$ASYNC_DIRECTORY`
+
+## Quality and delivery
+
+- Tests: `$TEST_DIRECTORY`
+- CI/CD: `$CI_DIRECTORY`
+- Build/package config: `$BUILD_CONFIG`
+- Deployment/runbooks: `$DEPLOYMENT_DIRECTORY`
+- Agent feature notes: `.agents/features/`
+
+## Task navigation rules
+
+- Start with the owning file and its direct dependencies.
+- Read the actual schema before writing persistent fields.
+- Do not recursively scan the repository to rediscover this map.
+- Do not read dependency caches, generated build output, secrets, or logs.
+- Update this map when a task intentionally changes repository structure.
+
+## Forbidden paths
+
+- `$DEPENDENCY_DIRECTORY`
+- `$BUILD_DIRECTORY`
+- `$GIT_DIRECTORY`
+- `$ENVIRONMENT_DIRECTORY`
+- `$LOG_DIRECTORY`

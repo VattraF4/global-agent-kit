@@ -1,0 +1,48 @@
+# Git and Release Workflow
+
+This is a project-confirmed template. Replace `$PLACEHOLDER` values and resolve
+the workflow before using it.
+
+## Branch policy
+
+- Primary branch: `$PRIMARY_BRANCH`
+- Development branch: `$DEVELOPMENT_BRANCH`
+- Release branch: `$RELEASE_BRANCH`
+- Feature branches: `$FEATURE_BRANCH_PREFIX/<ticket>-<summary>`
+- Hotfix branches: `$HOTFIX_BRANCH_PREFIX/<ticket>-<summary>`
+
+## Before work
+
+1. Confirm the current branch and clean/dirty state.
+2. Review uncommitted and staged changes.
+3. Fetch the target branch.
+4. Create a feature branch from `$BASE_BRANCH`.
+
+## Before promotion
+
+1. Review the exact diff and relevant tests.
+2. Commit only task-related files.
+3. Push the source branch.
+4. Merge with `$MERGE_STRATEGY`.
+5. Run the project's required CI checks.
+6. Promote only after approvals and a clean status.
+
+## Commit format
+
+```text
+$COMMIT_FORMAT
+```
+
+Include a clear ticket/task reference when `$TICKET_SYSTEM` requires it.
+
+## Forbidden Git operations
+
+Do not use:
+
+- force push
+- reset that discards work
+- history rewrite
+- branch deletion
+- stash deletion
+
+without explicit approval and a confirmed recovery plan.

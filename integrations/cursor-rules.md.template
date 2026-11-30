@@ -1,0 +1,14 @@
+---
+description: Repository-specific coding rules
+alwaysApply: true
+---
+
+# Cursor Rules
+
+Before work, read `AGENTS.md`, `.agents/agent-context-brief.md`,
+`.agents/repo-map.md`, and `.agents/contracts.md`.
+
+Follow task-specific feature notes and migration rules. Never infer schema from
+models or comments. Use transactions and row locks for protected writes.
+Never scan dependency directories or environment files. Use focused verification
+and leave a handoff for unfinished work.

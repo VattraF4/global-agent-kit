@@ -1,0 +1,12 @@
+# CLAUDE.md
+
+Read `AGENTS.md`, `.agents/agent-context-brief.md`, `.agents/repo-map.md`,
+and `.agents/contracts.md` before implementation.
+
+Use the repository-local feature notes and schema rules. Do not scan package
+source, build output, logs, Git internals, or environment files. Protect shared
+state with transactions and row locks, preserve migration history, and make
+retries idempotent.
+
+Verify with `$FOCUSED_TEST_COMMAND`; use broader tests only when needed or
+requested. Leave the compact handoff block for unfinished or cross-session work.
