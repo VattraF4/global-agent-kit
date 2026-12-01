@@ -1,143 +1,50 @@
-# Setup Guide
+# Setup
 
-This template suite is published at
-https://github.com/VattraF4/global-agent-kit. It is documentation, not a Composer
-or npm package. For an existing project, the recommended process is to ask an
-agent to read that repository, audit the target, then adapt and commit the
-relevant docs locally.
+Install by copying files from `kit/` into the target repo. Fetch the kit with `git clone --depth 1 https://github.com/VattraF4/global-agent-kit.git .agent-kit`, or let the agent read it from GitHub. Delete `.agent-kit` afterwards.
 
-Suggested prompt:
+## 1. Audit first
 
-> Read https://github.com/VattraF4/global-agent-kit/README.md and SETUP.md.
-> Audit this repository's current architecture and instructions. Install the
-> relevant agent docs from the kit, replacing placeholders only with verified
-> repository facts. Preserve existing rules and ask before choosing Git or
-> deployment policy. Do not copy irrelevant stack profiles or domain notes.
+Read the repo's manifests, lockfiles, test config, CI files, and any existing `AGENTS.md`, `CLAUDE.md`, or Copilot/Cursor rules. Existing rules win. Merge, do not replace.
 
-If the agent cannot access GitHub, clone the kit:
+## 2. Install the core
 
-```powershell
-git clone --depth 1 https://github.com/VattraF4/global-agent-kit.git .agent-kit
-```
+| From `kit/` | To repo |
+|---|---|
+| `AGENTS.md` | `AGENTS.md` |
+| `.agents/map.md`, `.agents/contracts.md`, `.agents/handoff.md` | `.agents/` |
+| `.agents/rules/*.md` | `.agents/rules/` |
+| one profile from `.agents/profiles/` | `.agents/profiles/` |
 
-Then copy only the relevant templates from `.agent-kit`.
+Pick the profile: `laravel.md`, `react-node.md`, or `generic.md` (copy and rename it for any other stack). A polyglot repo gets several profiles plus one line in `AGENTS.md` saying which directory uses which.
 
-For a new project created from this repository, use GitHub's **Use this
-template** action, then complete this guide before applying the rules to code.
-This keeps the source kit and the new project's tailored documentation separate.
+## 3. Install the optional parts only if they apply
 
-## 1. Add the project entry point
+- `workflow/git.md`, `workflow/ci-cd.md`: only when the repo has a real branch policy or pipeline.
+- `rules/database.md`, `contracts.md`: drop for stateless or database-free projects.
+- `features/_template.md`: copy once per documented domain. Keep each note under 60 lines.
 
-Copy `AGENTS.md.template` to the new repository root and rename it `AGENTS.md`.
-Replace every `$PLACEHOLDER` with a real project value.
+## 4. Fill placeholders
 
-Required placeholders:
+Replace every `$PLACEHOLDER` with a value verified in the repo. If it cannot be verified, ask the user. If it does not apply, delete the line. No `$` token may remain in an installed file.
 
-- `$PROJECT_NAME`
-- `$PRIMARY_STACK`
-- `$RUNTIME_VERSION`
-- `$DATABASE`
-- `$FRONTEND_STACK`
-- `$TEST_COMMAND`
-- `$SCHEMA_DIRECTORY`
-- `$MIGRATION_DIRECTORY`
-- `$CI_DIRECTORY`
-- `$DEPLOYMENT_TARGET`
-- `$PRIMARY_BRANCH`
-- `$DEVELOPMENT_BRANCH`
-- `$RELEASE_BRANCH`
-- `$SOURCE_DIRECTORY`
-- `$VIEW_DIRECTORY`
-- `$TEST_DIRECTORY`
+## 5. Add adapters for the tools the team uses
 
-## 2. Create repository-local agent files
+| Adapter | Target |
+|---|---|
+| `adapters/CLAUDE.md` | `CLAUDE.md` |
+| `adapters/copilot-instructions.md` | `.github/copilot-instructions.md` |
+| `adapters/cursor.mdc` | `.cursor/rules/agents.mdc` |
+| `adapters/cline-continue.md` | the tool's project-rules path |
+| `adapters/skill.md` | `<skills-dir>/<name>/SKILL.md` |
 
-Create `.agents/` in the target repository and copy:
+Adapters only point to `AGENTS.md`. Never copy rules into them.
 
-- `agent-context-brief.md.template` -> `.agents/agent-context-brief.md`
-- `repo-map.md.template` -> `.agents/repo-map.md`
-- `contracts.md.template` -> `.agents/contracts.md`
-- `handoff-protocol.md` -> `.agents/handoff-protocol.md`
-- `git-workflow.md.template` -> `.agents/release-workflow.md`
-- `ci-cd.md.template` -> `.agents/ci-cd.md`
-- `database-safety.md` -> `.agents/rules/database-safety.md`
-- `coding-standards.md` -> `.agents/rules/coding-standards.md`
-- `testing.md` -> `.agents/rules/testing.md`
-- `templates/feature-note.md.template` -> `.agents/features/$DOMAIN.md`
+## 6. Trim
 
-Do not copy domain-specific feature notes unless the target project has that domain.
+Delete rules that do not fit the project. Fewer lines cost fewer tokens on every task. Keep `AGENTS.md` under 70 lines.
 
-## 3. Choose a stack profile
+## 7. Check the install
 
-- Laravel/PHP project: copy `profiles/laravel.md.template` to
-  `.agents/profiles/laravel.md`.
-- React/Node project: copy `profiles/react-node.md.template` to
-  `.agents/profiles/react-node.md`.
-- Polyglot project: copy both and add project-specific precedence rules.
+An agent should answer from `AGENTS.md` plus one linked doc: where a file lives, which source is the schema truth, which writes need locks, the narrowest test command, which operations need approval, and what a handoff contains.
 
-Remove profile-specific rules that do not apply.
-
-## 4. Add tool adapters
-
-Use only the adapters supported by the team:
-
-- Copilot: copy `integrations/copilot-instructions.md.template` to
-  `.github/copilot-instructions.md`.
-- Cursor: copy `integrations/cursor-rules.md.template` to
-  `.cursor/rules/agents.md`.
-- Cline/Continue: copy `integrations/cline-continue.md.template` to the tool's
-  project rule location.
-- Claude: copy `integrations/claude.md.template` to `CLAUDE.md`.
-- Skills/plugins: copy `integrations/skill.md.template` and adapt only the
-  required entry metadata.
-
-Adapters must link to or duplicate the repository's authoritative rules. Never
-create conflicting local instructions.
-
-## 5. Complete the repository map
-
-The repository map is the agent's navigation index. List only real paths and
-their purpose. Include:
-
-- source roots
-- framework entry points
-- models/entities
-- services/use cases
-- controllers/handlers
-- routes/API definitions
-- migrations/schema sources
-- views/components
-- jobs/listeners/workers
-- tests
-- CI/CD files
-- feature documentation
-- intentionally forbidden paths
-
-Do not use `**` as a substitute for exact paths.
-
-## 6. Resolve workflow and deployment values
-
-Before installing `git-workflow.md.template` or `ci-cd.md.template`, confirm:
-
-- branch names and promotion order
-- merge vs rebase policy
-- approval requirements
-- test gates
-- staging/production hosts and secrets
-- migration strategy
-- rollback procedure
-- artifact and cache handling
-
-Do not invent infrastructure values. Mark unknown fields as `$PLACEHOLDER`.
-
-## 7. Validate the installation
-
-An agent should be able to answer these questions from the installed docs:
-
-1. Where does the task-specific map live?
-2. Which files are authoritative for schema and behavior?
-3. Which writes require transactions or locks?
-4. How is the narrowest test run?
-5. Which commands are destructive or environment-protected?
-6. How are branch promotions performed?
-7. What is recorded at session handoff?
+Run `scripts/validate.ps1` in the kit repo before publishing changes.

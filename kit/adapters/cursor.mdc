@@ -1,0 +1,6 @@
+---
+description: Project agent rules
+alwaysApply: true
+---
+
+Read `AGENTS.md` and follow it. Load `.agents/` docs only when its trigger table matches. Never read `$FORBIDDEN_PATHS`. Verify with `$FOCUSED_TEST_CMD`.
